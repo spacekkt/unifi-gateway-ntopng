@@ -1,5 +1,7 @@
 # unifi-gateway-ntopng
 
+[Česká dokumentace](README.cs.md)
+
 UniFi gateway emulator for Linux routers with ntopng integration for application traffic reporting in UniFi Network.
 
 This fork adds an optional ntopng collector to [amd989/unifi-gateway v0.3.0](https://github.com/amd989/unifi-gateway/releases/tag/v0.3.0). ntopng observes the traffic and classifies it with nDPI. The collector reads per-host counters over HTTPS, maps supported applications to UniFi IDs, and writes a local report. The emulator includes that report in its regular inform messages to UniFi Network.
