@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import time
 import json
+import os
 import ast
 from Crypto import Random
 
@@ -284,10 +285,32 @@ def _create_complete_inform(config, dc):
 
     # Optional raw JSON merged into the inform last (testing / overriding fields)
     payload.update(extra_inform(config))
+    payload.update(dpi_inform())
     return json.dumps(payload)
 
 
 _extra_inform_cache = {}
+
+
+def dpi_inform():
+    """Load an optional recent per-client application report from the local collector."""
+    path = os.environ.get('UNIFI_GW_DPI_STATE')
+    if not path:
+        return {}
+
+    try:
+        with open(path, encoding='utf-8') as stream:
+            state = json.load(stream)
+        if (
+            state['v'] == 1
+            and 0 <= time.time() - state['updated'] <= 120
+            and isinstance(state['report'], list)
+            and state['report']
+        ):
+            return {'has_dpi': True, 'dpi_stats': state['report']}
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    return {}
 
 
 def extra_inform(config):

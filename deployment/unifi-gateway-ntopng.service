@@ -1,0 +1,19 @@
+[Unit]
+Description=Collect ntopng application counters for UniFi Gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=unifi-gateway
+Group=unifi-gateway
+EnvironmentFile=/etc/unifi-gateway/ntopng.env
+LoadCredential=ntopng:/etc/unifi-gateway/ntopng.password
+StateDirectory=unifi-gateway-ntopng
+StateDirectoryMode=0750
+ExecStart=/usr/bin/python3 /opt/unifi-gateway-ntopng/ntopng_collector.py
+TimeoutStartSec=15s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict

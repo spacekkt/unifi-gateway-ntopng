@@ -1,0 +1,20 @@
+[Unit]
+Description=UniFi Gateway Emulator with ntopng application statistics
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=unifi-gateway
+Group=unifi-gateway
+StateDirectory=unifi-gateway
+WorkingDirectory=/var/lib/unifi-gateway
+Environment=UNIFI_GW_CONFIG=/etc/unifi-gateway/unifi-gateway.conf
+Environment=UNIFI_GW_DPI_STATE=/var/lib/unifi-gateway-ntopng/state.json
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/unifi-gateway-ntopng/.venv/bin/python /opt/unifi-gateway-ntopng/unifi_gateway.py run
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target
